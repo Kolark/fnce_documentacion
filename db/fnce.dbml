@@ -715,43 +715,45 @@ Ref: collection_value.id_parameter_set > parameter_set.id_parameter_set
 Table parameter_set {
   id_parameter_set INTEGER [pk, not null]
   id_parameter_group INTEGER [not null]
-  id_scenario INTEGER
-
   Indexes {
       id_parameter_set [pk, name: "pk_parameter_set"]
   }
 
       Note: '''
-      Asocia uno o mas grupos de parametros definidos a la ejecucion de un escenario,
-      esto para poder documentar cuales fueron todos los parametros especificos asociados
-      al escenario. Permite ver por ejemplo que parametros se usaron como entrada y cuales
-      se esperan de salida. En teoria los modelos al ser deterministico deberian reproducirse
-      a traves de los datos que se registran aca.
+        Permite agrupar registros en collection_value, puesto que pueden haber
+        tipos de grupos repetidos a la entrada o salida de un modelo. El id_parameter_group
+        ayuda a saber el tipo de grupo asociado al set de parametros.
 
-      Nota: 
-
-      Ejemplo:
-      Describe grupos de parametros usados en la ejecución de cada scenario
-
-      id_collection_model, parameter_group, scenario
-      1, criteria_group_v1.0     1
-      2, lcoe_paramsv1.0         1
-      3, small_scale_poly_output 1
-      4, small_scale_poly_output 1
-      5, small_scale_poly_output 1
-
-      6, criteria_group_v1.2     2
-      7, lcoe_paramsv1.2         2
-      8, large_scale_outputsv1.2 2
-    '''
+        Un ejemplo es que a la salida de un modelo pueden haber varios grupos de parametros
+        repetidos por poligono.
+      '''
 }
 
 Ref: parameter_set.id_parameter_group >  parameter_group.id_parameter_group
-Ref: parameter_set.id_scenario >  multicriteria.scenario.id_scenario
+
+Table scenario_set {
+  id_scenario_set INTEGER [pk, not null]
+  id_parameter_set INTEGER [not null]
+  id_scenario INTEGER
+
+  Indexes {
+      id_scenario_set [pk, name: "pk_scenario_set"]
+  }
+
+    Note: '''
+      Asocia uno o mas grupos de parametros definidos a la ejecucion de un escenario,
+      esto para poder documentar cuales fueron todos los parametros especificos asociados
+      al escenario.
+    '''
+}
+
+Ref: scenario_set.id_scenario > multicriteria.scenario.id_scenario
+Ref: scenario_set.id_parameter_set > parameter_set.id_parameter_set
+
 
 Table polygon_scenario {
   id_polygon_scenario INTEGER [pk, not null]
-  id_parameter_set INTEGER [not null]
+  id_scenario_set INTEGER [not null]
   geometry geometry
 
 
@@ -763,7 +765,7 @@ Table polygon_scenario {
     '''
 }
 
-Ref: polygon_scenario.id_parameter_set - parameter_set.id_parameter_set
+Ref: polygon_scenario.id_scenario_set - scenario_set.id_scenario_set
 
 Table trm {
   id_trm INTEGER [pk, not null]
@@ -786,6 +788,6 @@ Tablegroup MODEL_PARAMETERS {
   parameter_group_type
   model
   polygon_scenario
-
+  scenario_set
 }
 
