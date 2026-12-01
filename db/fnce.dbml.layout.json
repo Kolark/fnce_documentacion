@@ -10,43 +10,284 @@
     "fnce.categoria_escala": { "x": 428, "y": 1071 },
     "fnce.categoria_generacion": { "x": 434, "y": 922 },
     "fnce.compensacion_shunt": { "x": 1817, "y": -149 },
-    "fnce.costo": { "x": 2132, "y": 1540 },
+    "fnce.costo": { "x": 2160, "y": 1371 },
     "fnce.curva": { "x": -357, "y": 115 },
     "fnce.curva_dato": { "x": -324, "y": 412 },
-    "fnce.dimension": { "x": 2152, "y": 1325 },
+    "fnce.dimension": { "x": 2635, "y": 1176 },
     "fnce.distribucion_eolica": { "x": 386, "y": 196 },
     "fnce.escenario": { "x": 1018, "y": 1462 },
     "fnce.escenario_parametro": { "x": 1353, "y": 1444 },
     "fnce.estado": { "x": -376, "y": 855 },
     "fnce.estado_parque_eolico": { "x": 34, "y": 395 },
     "fnce.linea_transmision": { "x": 1069, "y": -74 },
-    "fnce.magnitud": { "x": 2141, "y": 889 },
+    "fnce.magnitud": { "x": 2610, "y": 835 },
     "fnce.nivel_tension": { "x": 1382, "y": -73 },
-    "fnce.parametro": { "x": 1747, "y": 1478 },
+    "fnce.parametro": { "x": 1696, "y": 1441 },
     "fnce.parque_eolico": { "x": 376, "y": 531 },
     "fnce.planta": { "x": 56, "y": 894 },
     "fnce.planta_area": { "x": -362, "y": 961 },
-    "fnce.prefijo_si": { "x": 2149, "y": 1101 },
-    "fnce.resultado": { "x": 2063, "y": 1803 },
+    "fnce.prefijo_si": { "x": 3125, "y": 994 },
+    "fnce.resultado": { "x": 2064, "y": 1795 },
     "fnce.subestacion": { "x": 1924, "y": 632 },
     "fnce.tecnologia_generacion": { "x": -337, "y": 1346 },
     "fnce.tipo_aerogenerador": { "x": 57, "y": -83 },
     "fnce.tipo_curva": { "x": -341, "y": -56 },
     "fnce.tipo_recurso": { "x": 50, "y": 1340 },
     "fnce.transformador": { "x": 1070, "y": 314 },
-    "fnce.unidad": { "x": 2447, "y": 955 },
-    "fnce.variable": { "x": 1805, "y": 1013 },
+    "fnce.unidad": { "x": 2628, "y": 962 },
+    "fnce.variable": { "x": 2294, "y": 993 },
     "fnce.zona_factible": { "x": 436, "y": -83 },
-    "multicriteria.projects": { "x": 820, "y": 1034 },
-    "multicriteria.scenarios": { "x": 1202, "y": 856 },
-    "multicriteria.users": { "x": 1470, "y": 1096 }
+    "multicriteria.project": { "x": 754, "y": 1037 },
+    "multicriteria.projects": { "x": 756, "y": 1040 },
+    "multicriteria.scenario": { "x": 1164, "y": 890 },
+    "multicriteria.scenarios": { "x": 1082, "y": 865 },
+    "multicriteria.user": { "x": 1170, "y": 1082 },
+    "multicriteria.users": { "x": 1259, "y": 1092 },
+    "public.AgregationModes": { "x": 4011, "y": 1077 },
+    "public.ColeccionModelo": { "x": 3303, "y": 1876 },
+    "public.ColeccionParametros": { "x": 3383, "y": 1319 },
+    "public.Criteria": { "x": 2890, "y": 1012 },
+    "public.CriteriaWeights": { "x": 3301, "y": 813 },
+    "public.EnergyPrice": { "x": 5346, "y": -1594 },
+    "public.LargeScaleModel": { "x": 3327, "y": -26 },
+    "public.Modelo": { "x": 3310, "y": 2046 },
+    "public.Models": { "x": 3360, "y": 1089 },
+    "public.OrdinalScales": { "x": 4004, "y": 711, "color": "var(--ddd-bc-12-border)" },
+    "public.OutrankingThresholds": { "x": 4039, "y": 502 },
+    "public.Parametro": { "x": 4176, "y": -1594 },
+    "public.Parametros": { "x": 2988, "y": 1282 },
+    "public.ParametrosDepartamento": { "x": 2914, "y": 30 },
+    "public.ParametrosDivipola": { "x": 2320, "y": 309 },
+    "public.ParametrosModelo": { "x": 3231, "y": 1700 },
+    "public.ParamsAPI": { "x": 2799, "y": 2061 },
+    "public.ParamsAPI2": { "x": 3063, "y": 2073 },
+    "public.Perfiles": { "x": 3673, "y": 857 },
+    "public.PrecioHectarea": { "x": 3742, "y": -28 },
+    "public.Profiles": { "x": 3439, "y": 391 },
+    "public.ProfilesWeights": { "x": 4012, "y": 1238 },
+    "public.SmallScaleModel": { "x": 3681, "y": 1397 },
+    "public.Suitability_Credibility": { "x": 4256, "y": 1456 },
+    "public.TRM": { "x": 5346, "y": -1462 },
+    "public.Thresholds": { "x": 4018, "y": 892, "color": "var(--ddd-bc-12-border)" },
+    "public.TriProfiles": { "x": 4434, "y": 1258 },
+    "public.UnidadConstructiva": { "x": 2302, "y": 25 },
+    "public.ValorParametroEscenario": { "x": 2964, "y": 1746 },
+    "public.ahp_weight_profiles": { "x": 3597, "y": -1511 },
+    "public.ahp_weights": { "x": 2989, "y": -1423 },
+    "public.api_param_value": { "x": 2759, "y": 2094, "color": "var(--ddd-bc-7-border)" },
+    "public.collection_model": { "x": 1673, "y": 1450 },
+    "public.collection_value": { "x": 1855, "y": 812 },
+    "public.criteria": { "x": 3154, "y": 1217 },
+    "public.criterio_tipos": { "x": 3505, "y": -112 },
+    "public.criterio_unidades": { "x": 3485, "y": -11 },
+    "public.criterios": { "x": 3191, "y": -228 },
+    "public.dimensiones": { "x": 3458, "y": 100 },
+    "public.dolar": { "x": 5042, "y": -1594 },
+    "public.electre_ii_active_criteria": { "x": 2938, "y": -1154 },
+    "public.electre_ii_configs": { "x": 3141, "y": -558 },
+    "public.electre_ii_criteria": { "x": 3477, "y": -417 },
+    "public.electre_ii_dimension": { "x": 3772, "y": -471 },
+    "public.electre_ii_type": { "x": 3872, "y": -369 },
+    "public.electre_ii_units": { "x": 3856, "y": -217 },
+    "public.electre_ii_weights": { "x": 3141, "y": -440 },
+    "public.electre_tri_configs": { "x": 3293, "y": -1483 },
+    "public.electre_tri_feasible_classes": { "x": 2989, "y": -1594 },
+    "public.electre_tri_profile_values": { "x": 2685, "y": -1387 },
+    "public.electre_tri_profiles": { "x": 2973, "y": -1297 },
+    "public.electre_tri_thresholds": { "x": 2989, "y": -1028 },
+    "public.energia": { "x": 5042, "y": -1462 },
+    "public.energy_price": { "x": 1200, "y": 1421 },
+    "public.energyprice": { "x": 5650, "y": -1594 },
+    "public.mcda_criteria": { "x": 3293, "y": -1131 },
+    "public.mcda_criterion_sources": { "x": 2989, "y": -878 },
+    "public.mcda_dimensions": { "x": 3597, "y": -1153 },
+    "public.mcda_directions": { "x": 3597, "y": -1065 },
+    "public.mcda_models": { "x": 3597, "y": -1375 },
+    "public.mcda_ordinal_scales": { "x": 2965, "y": -701 },
+    "public.mcda_source_types": { "x": 3597, "y": -851 },
+    "public.mcda_units": { "x": 3597, "y": -952 },
+    "public.model": { "x": 1501, "y": 1285 },
+    "public.param_collection_value": { "x": 4738, "y": -1594 },
+    "public.parameter": { "x": 2456, "y": 1438 },
+    "public.parameter_collection": { "x": 1860, "y": 1031 },
+    "public.parameter_group": { "x": 1837, "y": 1228 },
+    "public.parameter_group_type": { "x": 1930, "y": 1394 },
+    "public.parameter_set": { "x": 1542, "y": 850 },
+    "public.parameter_value": { "x": 2119, "y": 1461 },
+    "public.perfiles_ahp": { "x": 3220, "y": -13 },
+    "public.pesos_ahp": { "x": 2891, "y": -173 },
+    "public.polygon_scenario": { "x": 1595, "y": 683 },
+    "public.predefined_collection_value": { "x": 2488, "y": 2087, "color": "var(--ddd-bc-7-border)" },
+    "public.trm": { "x": 1202, "y": 1570 },
+    "public.user_collection_value": { "x": 2476, "y": 1863, "color": "var(--ddd-bc-7-border)" }
   },
   "groups": {
     "AEROGENERADORES": { "color": "var(--ddd-bc-2-border)" },
     "ELECTRICO": { "color": "#ffcd42" },
     "GENERAL": { "color": "#ff0fb3" },
+    "MODEL_PARAMETERS": { "color": "#ffffff" },
     "PLATFORM": { "color": "#37ff00" },
     "VARIABLES": { "color": "#ff0000" }
   },
-  "edges": {}
+  "edges": {
+    "fnce.barra::id_barra|fnce.carga::id_barra": {
+      "auto": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "waypoints": [
+        { "x": 1764, "y": 408 },
+        { "x": 1764, "y": 285 }
+      ]
+    },
+    "fnce.barra::id_barra|fnce.compensacion_shunt::id_barra": {
+      "auto": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "waypoints": [
+        { "x": 1716, "y": 408 },
+        { "x": 1716, "y": 56 },
+        { "x": 1788, "y": 56 }
+      ]
+    },
+    "fnce.barra::id_barra|fnce.linea_transmision::id_barra1": {
+      "auto": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "waypoints": [
+        { "x": 1380, "y": 408 },
+        { "x": 1380, "y": 211 }
+      ]
+    },
+    "fnce.barra::id_barra|fnce.linea_transmision::id_barra2": {
+      "auto": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "waypoints": [
+        { "x": 1380, "y": 408 },
+        { "x": 1333, "y": 408 }
+      ]
+    },
+    "fnce.barra::id_barra|fnce.transformador::id_barra1": {
+      "auto": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "waypoints": [
+        { "x": 1380, "y": 408 },
+        { "x": 1380, "y": 539 }
+      ]
+    },
+    "fnce.barra::id_barra|fnce.transformador::id_barra2": {
+      "auto": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "waypoints": [
+        { "x": 1380, "y": 408 },
+        { "x": 1356, "y": 408 },
+        { "x": 1356, "y": 559 }
+      ]
+    },
+    "fnce.categoria_escala::id_categoria_escala|fnce.planta::id_categoria_escala": {
+      "auto": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "waypoints": [
+        { "x": 396, "y": 1116 },
+        { "x": 396, "y": 1219 },
+        { "x": 324, "y": 1219 }
+      ]
+    },
+    "fnce.categoria_generacion::id_categoria_generacion|fnce.planta::id_categoria_generacion": {
+      "auto": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "waypoints": [
+        { "x": 348, "y": 967 },
+        { "x": 348, "y": 1199 },
+        { "x": 324, "y": 1199 }
+      ]
+    },
+    "fnce.estado::id_estado|fnce.estado_parque_eolico::id_estado": {
+      "auto": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "waypoints": [
+        { "x": -108, "y": 900 },
+        { "x": -108, "y": 560 }
+      ]
+    },
+    "fnce.estado::id_estado|fnce.planta::id_estado": {
+      "auto": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "waypoints": [
+        { "x": -108, "y": 900 },
+        { "x": 32, "y": 900 }
+      ]
+    },
+    "fnce.parque_eolico::id_parque_eolico|fnce.estado_parque_eolico::id_parque_eolico": {
+      "auto": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "waypoints": [
+        { "x": 348, "y": 576 },
+        { "x": 348, "y": 460 },
+        { "x": 300, "y": 460 }
+      ]
+    },
+    "fnce.planta::id_planta|fnce.parque_eolico::id_planta_generacion": {
+      "auto": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "waypoints": [
+        { "x": 324, "y": 939 },
+        { "x": 324, "y": 696 },
+        { "x": 348, "y": 696 }
+      ]
+    },
+    "fnce.planta::id_planta|fnce.planta_area::id_planta": {
+      "auto": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "waypoints": [
+        { "x": -84, "y": 939 },
+        { "x": -84, "y": 1086 }
+      ]
+    },
+    "fnce.subestacion::id_subestacion|fnce.barra::id_subestacion": {
+      "auto": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "waypoints": [
+        { "x": 1692, "y": 677 },
+        { "x": 1692, "y": 568 }
+      ]
+    },
+    "fnce.tecnologia_generacion::id_tecnologia_generacion|fnce.planta::id_tecnologia_generacion": {
+      "auto": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "waypoints": [
+        { "x": 12, "y": 1391 },
+        { "x": 12, "y": 1039 }
+      ]
+    },
+    "fnce.tipo_aerogenerador::id_tipo_aerogenerador|fnce.curva::id_tipo_aerogenerador": {
+      "auto": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "waypoints": [
+        { "x": 33, "y": 260 },
+        { "x": -84, "y": 260 }
+      ]
+    },
+    "fnce.tipo_aerogenerador::id_tipo_aerogenerador|fnce.distribucion_eolica::id_tipo_aerogenerador": {
+      "auto": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "waypoints": [
+        { "x": 324, "y": -38 },
+        { "x": 324, "y": 301 }
+      ]
+    }
+  }
 }
