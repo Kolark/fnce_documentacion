@@ -1,7 +1,7 @@
 // Sitio de la Ayuda de Suélica (Starlight). Las páginas están en `src/content/docs/`; el menú se arma solo con sus carpetas.
 // Las direcciones salen de `.env` (ver `.env.example`): SITE_URL es donde se publica la ayuda y PLATFORM_URL, la de «Volver».
 // Cada sección es una carpeta de `src/content/docs/`, en el orden del menú de la plataforma. Una sección sale en el menú
-// cuando su carpeta tiene al menos una página.
+// cuando su carpeta tiene al menos una página. «Volver a Suélica» va en la barra superior (src/components/VolverPlataforma.astro).
 import { readdirSync } from 'node:fs'
 import { defineConfig } from 'astro/config'
 import { loadEnv } from 'vite'
@@ -42,6 +42,7 @@ export default defineConfig({
   site: siteUrl.origin,
   base,
   markdown: { rehypePlugins: [prefixInternalLinks] },
+  vite: { define: { __PLATFORM_URL__: JSON.stringify(platformUrl) } },
   integrations: [
     starlight({
       title: 'Ayuda de Suélica',
@@ -50,8 +51,8 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'Español', lang: 'es' } },
       customCss: ['./src/styles/suelica.css'],
+      components: { SocialIcons: './src/components/VolverPlataforma.astro' },
       sidebar: [
-        { label: '← Volver a Suélica', link: platformUrl },
         { label: 'Inicio', link: '/' },
         ...SECTIONS.filter((s) => hasPages(s.directory)).map((s) => ({ label: s.label, items: [{ autogenerate: { directory: s.directory } }] })),
       ],

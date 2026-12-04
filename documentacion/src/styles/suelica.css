@@ -11,6 +11,16 @@
   --sl-color-accent-high: #00382c;
 }
 
+/* «En esta página» con ancho fijo y angosto; el contenido, más ancho y centrado en el espacio que queda. */
+@media (min-width: 72rem) {
+  :root { --sl-content-width: 56rem; }
+  .right-sidebar-container { width: 15rem; }
+  .right-sidebar { width: 15rem; }
+  .right-sidebar-panel,
+  .right-sidebar-panel :is(.sl-container, starlight-toc, nav) { width: auto; max-width: none; }
+  [data-has-sidebar][data-has-toc] .main-pane { width: calc(100% - 15rem); --sl-content-margin-inline: auto; }
+}
+
 /* Ecuaciones con su número a la derecha. */
 .ecuacion {
   display: flex;
