@@ -123,17 +123,6 @@ Table fnce.curva_dato {
   }
 }
 
-Table fnce.dimension {
-  id_dimension INTEGER [not null]
-  nombre "VARCHAR2 (200 CHAR)"
-  descripcion "VARCHAR2 (1000 CHAR)"
-  variable "VARCHAR2 (100 CHAR)" [note: 'Es como se codifica una dimensión para poder ser accedida por otros software']
-
-  Indexes {
-    id_dimension [pk, name: "pk_dimension"]
-  }
-}
-
 Table fnce.distribucion_eolica {
   id_distribucion_eolica INTEGER [not null]
   nombre "VARCHAR2 (200 CHAR)"
@@ -194,15 +183,7 @@ Table fnce.linea_transmision {
   }
 }
 
-Table fnce.magnitud {
-  id_magnitud INTEGER [not null]
-  magnitud "VARCHAR2 (250 CHAR)"
-  simbolo "VARCHAR2 (10 CHAR)"
 
-  Indexes {
-    id_magnitud [pk, name: "pk_magnitud"]
-  }
-}
 
 Table fnce.nivel_tension {
   id_nivel_tension INTEGER [not null]
@@ -263,18 +244,6 @@ Table fnce.planta_area {
     id_planta_area [pk, name: "pk_planta_area"]
   }
 }
-
-Table fnce.prefijo_si {
-  id_prefijo INTEGER [not null]
-  prefijo "VARCHAR2 (10)"
-  simbolo "VARCHAR2 (2)"
-  exponente SMALLINT
-
-  Indexes {
-    id_prefijo [pk, name: "pk_prefijo_si"]
-  }
-}
-
 
 Table fnce.subestacion {
   id_subestacion INTEGER [not null]
@@ -359,36 +328,86 @@ Table fnce.transformador {
   }
 }
 
-Table fnce.unidad {
-  id_unidad INTEGER [not null]
-  unidad "VARCHAR2 (250 CHAR)"
-  simbolo "VARCHAR2 (250 CHAR)"
-  unidad_base INTEGER
-  factor NUMBER (20,15)
-  desplazamiento NUMBER (20,15)
-  id_magnitud INTEGER [not null]
+//#############################################################################
+//#                             VARIABLES                                     #
+//#############################################################################
+
+Table fnce.si_prefix {
+  si_prefix_id INTEGER [not null]
+  prefix "VARCHAR2 (10)"
+  symbol "VARCHAR2 (2)"
+  exponent SMALLINT
 
   Indexes {
-    id_unidad [pk, name: "pk_unidad"]
+    si_prefix_id [pk, name: "pk_si_prefix"]
   }
 }
+
+Table fnce.unit {
+  unit_id INTEGER [not null]
+  unit "VARCHAR2 (250 CHAR)"
+  symbol "VARCHAR2 (250 CHAR)"
+  base_unit INTEGER
+  factor NUMBER (20,15)
+  offset NUMBER (20,15)
+  magnitude_id INTEGER [not null]
+
+  Indexes {
+    unit_id [pk, name: "pk_unit"]
+  }
+}
+
+Table fnce.dimension {
+  dimension_id INTEGER [not null]
+  name "VARCHAR2 (200 CHAR)"
+  description "VARCHAR2 (1000 CHAR)"
+  variable "VARCHAR2 (100 CHAR)" [note: 'How a dimension is encoded so it can be accessed by other software']
+
+  Indexes {
+    dimension_id [pk, name: "pk_dimension"]
+  }
+}
+
+Table fnce.magnitude {
+  magnitude_id INTEGER [not null]
+  magnitude "VARCHAR2 (250 CHAR)"
+  symbol "VARCHAR2 (10 CHAR)"
+
+  Indexes {
+    magnitude_id [pk, name: "pk_magnitude"]
+  }
+}
+
+Ref fk_unit_magnitude:fnce.magnitude.magnitude_id <? fnce.unit.magnitude_id
 
 Table fnce.variable {
-  id_variable INTEGER [not null]
-  nombre_variable "VARCHAR2 (250 CHAR)"
-  simbolo "VARCHAR2 (50 CHAR)"
-  unidad_base "VARCHAR2 (10 CHAR)"
-  descripcion "VARCHAR2 (1000 CHAR)"
-  norma "VARCHAR2 (250 CHAR)"
-  id_dimension INTEGER [not null]
-  id_magnitud INTEGER [not null]
-  id_unidad INTEGER [not null]
-  id_prefijo INTEGER [not null]
+  variable_id INTEGER [not null]
+  variable_name "VARCHAR2 (250 CHAR)"
+  symbol "VARCHAR2 (50 CHAR)"
+  base_unit "VARCHAR2 (10 CHAR)"
+  description "VARCHAR2 (1000 CHAR)"
+  standard "VARCHAR2 (250 CHAR)"
+  dimension_id INTEGER// [not null]
+  magnitude_id INTEGER //[not null]
+  unit_id INTEGER// [not null]
+  si_prefix_id INTEGER //[not null]
 
   Indexes {
-    id_variable [pk, name: "pk_variables"]
+    variable_id [pk, name: "pk_variables"]
   }
 }
+
+Ref fk_variable_si_prefix:fnce.si_prefix.si_prefix_id <? fnce.variable.si_prefix_id
+
+Ref fk_variable_unit_FK:fnce.unit.unit_id <? fnce.variable.unit_id
+
+Ref fk_variables_dimension:fnce.dimension.dimension_id <? fnce.variable.dimension_id
+
+Ref fk_variables_magnitude:fnce.magnitude.magnitude_id <? fnce.variable.magnitude_id
+//#############################################################################
+//#############################################################################
+//#############################################################################
+
 
 Table fnce.zona_factible {
   id_zona_factible INTEGER [not null]
@@ -402,32 +421,32 @@ Table fnce.zona_factible {
 }
 
 Table multicriteria.project {
-  id_project INTEGER [not null]
+  project_id INTEGER [not null]
   name "VARCHAR2 (100 CHAR)"
   description "VARCHAR2 (250 CHAR)"
-  id_user INTEGER [not null]
+  user_id INTEGER [not null]
   created_at DATE
   updated_at DATE
 
   Indexes {
-    id_project [pk, name: "projects_pkey"]
+    project_id [pk, name: "projects_pkey"]
   }
 }
 
 Table multicriteria.scenario {
-  id_scenario INTEGER [not null]
-  id_project INTEGER [not null]
+  scenario_id INTEGER [not null]
+  project_id INTEGER [not null]
   name "VARCHAR2 (100 CHAR)"
   created_at TIMESTAMP
-  id_job INTEGER
+  job_id INTEGER
 
   Indexes {
-    id_scenario [pk, name: "scenarios_pkey"]
+    scenario_id [pk, name: "scenarios_pkey"]
   }
 }
 
 Table multicriteria.user {
-  id_user INTEGER [not null]
+  user_id INTEGER [not null]
   email "VARCHAR2 (320 CHAR)"
   hashed_password "VARCHAR2 (1024 CHAR)"
   is_active CHAR (1)
@@ -435,7 +454,7 @@ Table multicriteria.user {
   is_verified CHAR (1)
 
   Indexes {
-    id_user [pk, name: "users_pkey"]
+    user_id [pk, name: "users_pkey"]
   }
 }
 
@@ -457,15 +476,15 @@ Ref fk_curva_tipo_aerogenerador:fnce.tipo_aerogenerador.id_tipo_aerogenerador <?
 
 Ref fk_curva_tipo_curva:fnce.tipo_curva.id_tipo_curva <? fnce.curva.id_tipo_curva
 
-Ref fk_curva_variable_x:fnce.variable.id_variable <? fnce.curva.id_variable_x
+Ref fk_curva_variable_x:fnce.variable.variable_id <? fnce.curva.id_variable_x
 
-Ref fk_curva_variable_y:fnce.variable.id_variable <? fnce.curva.id_variable_y
+Ref fk_curva_variable_y:fnce.variable.variable_id <? fnce.curva.id_variable_y
 
 Ref fk_distribucion_eolica_analisis_eolica:fnce.analisis_eolica.id_analisis_eolica <? fnce.distribucion_eolica.id_analisis_eolica
 
 Ref fk_distribucion_eolica_parque_eolico:fnce.parque_eolico.id_parque_eolico <? fnce.distribucion_eolica.id_parque_eolico
 
-Ref fk_distribucion_eolica_scenarios:multicriteria.scenario.id_scenario <? fnce.distribucion_eolica.id_scenario
+Ref fk_distribucion_eolica_scenarios:multicriteria.scenario.scenario_id <? fnce.distribucion_eolica.id_scenario
 
 Ref fk_distribucion_eolica_tipo_aerogenerador:fnce.tipo_aerogenerador.id_tipo_aerogenerador <? fnce.distribucion_eolica.id_tipo_aerogenerador
 
@@ -481,7 +500,7 @@ Ref fk_linea_transmision_barra2:fnce.barra.id_barra <? fnce.linea_transmision.id
 
 Ref fk_parque_eolico_planta:fnce.planta.id_planta ?<? fnce.parque_eolico.id_planta_generacion
 
-Ref fk_parque_eolico_projects:multicriteria.project.id_project <? fnce.parque_eolico.id_proyecto
+Ref fk_parque_eolico_projects:multicriteria.project.project_id <? fnce.parque_eolico.id_proyecto
 
 Ref fk_planta_area_planta:fnce.planta.id_planta <? fnce.planta_area.id_planta
 
@@ -503,19 +522,9 @@ Ref fk_transformador_barra1:fnce.barra.id_barra <? fnce.transformador.id_barra1
 
 Ref fk_transformador_barra2:fnce.barra.id_barra <? fnce.transformador.id_barra2
 
-Ref fk_unidad_magnitud:fnce.magnitud.id_magnitud <? fnce.unidad.id_magnitud
+Ref projects_user_id_fkey:multicriteria.user.user_id <? multicriteria.project.user_id
 
-Ref fk_variable_prefijo_si:fnce.prefijo_si.id_prefijo <? fnce.variable.id_prefijo
-
-Ref fk_variable_unidad_FK:fnce.unidad.id_unidad <? fnce.variable.id_unidad
-
-Ref fk_variables_dimension:fnce.dimension.id_dimension <? fnce.variable.id_dimension
-
-Ref fk_variables_magnitud:fnce.magnitud.id_magnitud <? fnce.variable.id_magnitud
-
-Ref projects_user_id_fkey:multicriteria.user.id_user <? multicriteria.project.id_user
-
-Ref scenarios_proyecto_id_fkey:multicriteria.project.id_project <? multicriteria.scenario.id_project
+Ref scenarios_proyecto_id_fkey:multicriteria.project.project_id <? multicriteria.scenario.project_id
 
 Tablegroup AEROGENERADORES {
   "fnce"."tipo_curva"
@@ -566,55 +575,60 @@ Tablegroup PLATFORM {
 }
 
 Tablegroup VARIABLES {
-  "fnce"."variable"
+  fnce.variable
 
-  "fnce"."magnitud"
-  "fnce"."prefijo_si"
-  "fnce"."dimension"
+  fnce.magnitude
+  fnce.si_prefix
+  fnce.dimension
 
-  "fnce"."unidad"
+  fnce.unit
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 
+
+// Table UnidadConstructiva {
+//   id INTEGER [pk, not null]
+//   unidad "VARCHAR2 (CHAR 50)" [not null, note : "L17, L18"]
+//   tension_id INTEGER [not null]
+
+//   tipo_linea "VARCHAR2 (CHAR 50)" [note : "rural, urbana"]
+//   tipo_circuito "VARCHAR2 (CHAR 50)" [note: "Doble, Sencillo"]
+//   tipo_estructura "VARCHAR2 (CHAR 50)" [note: "Torre Metalica"]
+//   conductor "VARCHAR2 (CHAR 50)" [not null, note: "D-N3-2"]
+
+//   costo_USD_km float [not null]
+//   vida_util_anios INTEGER [not null]
+// }
+
+// Ref: UnidadConstructiva.tension_id > fnce.nivel_tension.id_nivel_tension
+
+// Table ParametrosDivipola{
+//   id INTEGER [not null]
+//   id_divipola INTEGER [not null] //divipola
+//   rp_regional float [not null]
+//   alpha_kj float [not null]
+//   wacc_renovables float [not null]
+
+//   x_distancia_obs  float
+//   lra_eq_1h  float
+//   lra_eq_1h_residual  float
+
+//   costo_promedio_hta_USD float [not null]
+// }
+
+//#############################################################################
+//#                     MODEL PARAMETERS                                      #
+//#############################################################################
+
 Table model {
-  id_model INTEGER [pk, increment, not null]
+  model_id INTEGER [pk, increment, not null]
   name "VARCHAR2 (50 CHAR)" [not null, note:"Large Scale, Small Scale, Geothermal..."]
   description "VARCHAR2 (30 CHAR)" [not null, note:"ranking, sorting, selection"]
 }
 
-Table UnidadConstructiva {
-  id INTEGER [pk, not null]
-  unidad "VARCHAR2 (CHAR 50)" [not null, note : "L17, L18"]
-  tension_id INTEGER [not null]
-
-  tipo_linea "VARCHAR2 (CHAR 50)" [note : "rural, urbana"]
-  tipo_circuito "VARCHAR2 (CHAR 50)" [note: "Doble, Sencillo"]
-  tipo_estructura "VARCHAR2 (CHAR 50)" [note: "Torre Metalica"]
-  conductor "VARCHAR2 (CHAR 50)" [not null, note: "D-N3-2"]
-
-  costo_USD_km float [not null]
-  vida_util_anios INTEGER [not null]
-}
-
-Ref: UnidadConstructiva.tension_id > fnce.nivel_tension.id_nivel_tension
-
-Table ParametrosDivipola{
-  id INTEGER [not null]
-  id_divipola INTEGER [not null] //divipola
-  rp_regional float [not null]
-  alpha_kj float [not null]
-  wacc_renovables float [not null]
-
-  x_distancia_obs  float
-  lra_eq_1h  float
-  lra_eq_1h_residual  float
-
-  costo_promedio_hta_USD float [not null]
-}
-
 Table parameter_group_type {
-  id_parameter_group_type INTEGER [pk, not null]
+  parameter_group_type_id INTEGER [pk, not null]
   type "VARCHAR2 (CHAR 50)" [not null, note:"INPUT/OUTPUT/..."]
 
     Note: '''
@@ -624,14 +638,14 @@ Table parameter_group_type {
 }
 
 Table parameter_group {
-  id_parameter_group INTEGER [pk, not null]
+  parameter_group_id INTEGER [pk, not null]
   name "VARCHAR2 (CHAR 50)" [not null]
   description "VARCHAR2 (CHAR 50)"
-  id_model INTEGER [not null]
-  id_parameter_group_type INTEGER [not null]
+  model_id INTEGER [not null]
+  parameter_group_type_id INTEGER [not null]
 
   Indexes {
-      id_parameter_group [pk, name: "pk_parameter_group"]
+      parameter_group_id [pk, name: "pk_parameter_group"]
   }
 
     Note: '''
@@ -644,20 +658,20 @@ Table parameter_group {
     '''
 }
 
-Ref: parameter_group.id_parameter_group_type > parameter_group_type.id_parameter_group_type
-Ref: parameter_group.id_model > model.id_model
+Ref: parameter_group.parameter_group_type_id > parameter_group_type.parameter_group_type_id
+Ref: parameter_group.model_id > model.model_id
 
 Table parameter_collection {
-  id_parameter_collection INTEGER [pk, not null]
+  parameter_collection_id INTEGER [pk, not null]
   name "VARCHAR2 (CHAR 50)" [not null]
   description "VARCHAR2 (CHAR 500)"
 
-  id_variable INTEGER [not null]
-  id_parameter_group INTEGER [not null]
+  variable_id INTEGER [not null]
+  parameter_group_id INTEGER [not null]
 
   Indexes {
-      id_parameter_collection [pk, name: "pk_parameter_collection"]
-      (id_variable, id_parameter_group) [unique]
+      parameter_collection_id [pk, name: "pk_parameter_collection"]
+      (variable_id, parameter_group_id) [unique]
   }
 
     Note: '''
@@ -677,22 +691,22 @@ Table parameter_collection {
     '''
 }
 
-Ref: parameter_collection.id_variable > fnce.variable.id_variable
-Ref: parameter_collection.id_parameter_group > parameter_group.id_parameter_group
+Ref: parameter_collection.variable_id > fnce.variable.variable_id
+Ref: parameter_collection.parameter_group_id > parameter_group.parameter_group_id
 
 Table collection_value {
-  id_collection_value INTEGER [pk, not null]
+  collection_value_id INTEGER [pk, not null]
 
-  id_parameter_collection INTEGER [not null]
-  id_parameter_set INTEGER [not null]
+  parameter_collection_id INTEGER [not null]
+  parameter_set_id INTEGER [not null]
 
   numeric_value float
   string_value "VARCHAR2 (CHAR 50)"
   date_value DATE
 
     Indexes {
-      id_collection_value [pk, name: "pk_collection_value"]
-      (id_parameter_set, id_parameter_collection) [unique]
+      collection_value_id [pk, name: "pk_collection_value"]
+      (parameter_set_id, parameter_collection_id) [unique]
   }
 
     Note: '''
@@ -708,20 +722,20 @@ Table collection_value {
     '''
 }
 
-Ref: collection_value.id_parameter_collection > parameter_collection.id_parameter_collection
-Ref: collection_value.id_parameter_set > parameter_set.id_parameter_set
+Ref: collection_value.parameter_collection_id > parameter_collection.parameter_collection_id
+Ref: collection_value.parameter_set_id > parameter_set.parameter_set_id
 
 
 Table parameter_set {
-  id_parameter_set INTEGER [pk, not null]
-  id_parameter_group INTEGER [not null]
+  parameter_set_id INTEGER [pk, not null]
+  parameter_group_id INTEGER [not null]
   Indexes {
-      id_parameter_set [pk, name: "pk_parameter_set"]
+      parameter_set_id [pk, name: "pk_parameter_set"]
   }
 
       Note: '''
         Permite agrupar registros en collection_value, puesto que pueden haber
-        tipos de grupos repetidos a la entrada o salida de un modelo. El id_parameter_group
+        tipos de grupos repetidos a la entrada o salida de un modelo. El parameter_group_id
         ayuda a saber el tipo de grupo asociado al set de parametros.
 
         Un ejemplo es que a la salida de un modelo pueden haber varios grupos de parametros
@@ -729,15 +743,15 @@ Table parameter_set {
       '''
 }
 
-Ref: parameter_set.id_parameter_group >  parameter_group.id_parameter_group
+Ref: parameter_set.parameter_group_id >  parameter_group.parameter_group_id
 
 Table scenario_set {
-  id_scenario_set INTEGER [pk, not null]
-  id_parameter_set INTEGER [not null]
-  id_scenario INTEGER
+  scenario_set_id INTEGER [pk, not null]
+  parameter_set_id INTEGER [not null]
+  scenario_id INTEGER
 
   Indexes {
-      id_scenario_set [pk, name: "pk_scenario_set"]
+      scenario_set_id [pk, name: "pk_scenario_set"]
   }
 
     Note: '''
@@ -747,13 +761,13 @@ Table scenario_set {
     '''
 }
 
-Ref: scenario_set.id_scenario > multicriteria.scenario.id_scenario
-Ref: scenario_set.id_parameter_set > parameter_set.id_parameter_set
+Ref: scenario_set.scenario_id > multicriteria.scenario.scenario_id
+Ref: scenario_set.parameter_set_id > parameter_set.parameter_set_id
 
 
 Table polygon_scenario {
-  id_polygon_scenario INTEGER [pk, not null]
-  id_scenario_set INTEGER [not null]
+  polygon_scenario_id INTEGER [pk, not null]
+  scenario_set_id INTEGER [not null]
   geometry geometry
 
 
@@ -765,16 +779,20 @@ Table polygon_scenario {
     '''
 }
 
-Ref: polygon_scenario.id_scenario_set - scenario_set.id_scenario_set
+Ref: polygon_scenario.scenario_set_id - scenario_set.scenario_set_id
 
+
+//#############################################################################
+//#############################################################################
+//#############################################################################
 Table trm {
-  id_trm INTEGER [pk, not null]
+  trm_id INTEGER [pk, not null]
   value float [not null]
   date date [not null]
 }
 
 Table energy_price {
-  id_energy_price INTEGER [pk, not null]
+  energy_price_id_ INTEGER [pk, not null]
   price_cop_kwh float [not null]
   demand float [not null]
   date date [not null]
